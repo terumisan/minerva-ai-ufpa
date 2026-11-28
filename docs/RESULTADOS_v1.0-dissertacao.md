@@ -1,6 +1,6 @@
 # Minerva — Resultados consolidados (v1.0-dissertacao)
 
-22/11/2026 · cópia versionada do documento de resultados; números extraídos de `ROADMAP_ENGENHARIA_V7.md`, seções 26–32.
+22/11/2026, atualizado em 28/11/2026 · cópia versionada do documento de resultados; números extraídos de `ROADMAP_ENGENHARIA_V7.md`, seções 26–32.
 
 Na versão congelada para a dissertação, a Minerva dá resposta útil a 82% (70 de 85) das perguntas da amostra D115 que passam pela busca nos documentos e foram julgadas nas três rodadas finais, com fidelidade média de 0,968 às fontes. As 864 formas de pergunta do catálogo recuperam o documento e a página certos (100%).
 
@@ -9,12 +9,12 @@ Na versão congelada para a dissertação, a Minerva dá resposta útil a 82% (7
 | Item | Identificação |
 | --- | --- |
 | Código | tag `v1.0-dissertacao`, commit `0d4471c23656766f36bbd25c19effe79431745a2` (repositório minerva-ai-ufpa) |
-| Catálogo | `minerva_dataset.json` 1.11.0 — 262 entradas, 980 variações, 1.178 evidências paginadas; SHA-256 `274de5428ed87b01e875217e2fb6049555c0378231ed71ff57872d9026e50ef9` |
+| Catálogo | `minerva_dataset.json` 1.11.0 — 262 entradas (259 ativas), 980 formulações distintas (perguntas principais e variações; 723 variações); SHA-256 `274de5428ed87b01e875217e2fb6049555c0378231ed71ff57872d9026e50ef9` |
 | Modelo de linguagem | `Qwen_Qwen3.5-4B-Q4_0.gguf` via llama.cpp (`--jinja --reasoning-budget 0`, contexto 8192, 8/12 threads); SHA-256 `3e977de32dfb9377ff827f210091cce5d3c05c7b0f0b9b0c8005df7c0677a49b` |
 | Embeddings | `paraphrase-multilingual-mpnet-base-v2` (fastembed), busca híbrida léxica + semântica com fusão RRF, 6 trechos |
 | Corpus | 28 PDFs oficiais da UFPA/FCT indexados (inclui editais de monitoria PROEG 22/2025 e 03/2026) |
 | Máquina | notebook com Intel i5-1245U, só CPU; modelo limitado a 6 GiB de memória |
-| Avaliação de referência | Fase B de 20/11/2026 (`resultado_*_v7_qwen35_20261120.jsonl`) |
+| Avaliação de referência | Fase B de 20/11/2026 (`resultado_*_v7_qwen35_20261120.jsonl`), reproduzida integralmente em 25/11/2026 (`resultado_*_v7_qwen35_20261125.jsonl`) |
 
 ## Arquitetura avaliada (V7)
 
@@ -22,7 +22,7 @@ Cada pergunta passa por uma cascata: a primeira etapa que tem base para responde
 
 1. **Barreira institucional** — recusa perguntas sobre outras instituições.
 2. **Roteador de rotas fixas** — responde perguntas genéricas (página do TCC, contatos, direção); perguntas específicas seguem adiante.
-3. **Catálogo contextual** — casamento exato com 262 perguntas e 980 variações; exibe os trechos cadastrados, sem modelo de linguagem (~1 s).
+3. **Catálogo contextual** — casamento exato com 980 formulações (262 perguntas principais e suas variações); exibe os trechos cadastrados, sem modelo de linguagem (~1 s).
 4. **Busca híbrida** — 6 trechos por fusão RRF de busca léxica e semântica no pgvector; sem evidência suficiente, responde "Não localizei".
 5. **Pergunta normativa** — o modelo só escolhe os IDs dos trechos que sustentam a resposta; a Minerva exibe os excertos integrais, nunca prosa gerada.
 6. **Pergunta não normativa** — o modelo redige até 180 palavras citando `[T:ID]`; a resposta é recusada se citar trecho inexistente, URL ausente dos trechos ou trecho sem relação léxica com a pergunta, e vira exibição dos trechos se vier sem citação.
@@ -59,16 +59,26 @@ Nas verificações: 210/210 entradas em 17/11; 198/198 paráfrases e formas nova
 
 Na versão final, 82% das perguntas comparáveis recebem resposta útil e só 2 de 56 respostas em texto estão erradas. Útil = resposta julgada correta ou excerto exibido que contém o gabarito (cobertura ≥ 0,75 das palavras de conteúdo, `reavaliar_excertos.py`), porque o juiz conta a exibição de excertos como abstenção. Base: as 85 perguntas julgadas nas três rodadas, sem as perguntas sobre o próprio arquivo (assinaturas, autoria).
 
-| | 18/11 | 19/11 | 20/11 (final) |
-| --- | --- | --- | --- |
-| Úteis | 68 (80%) | 68 (80%) | 70 (82%) |
-| Corretas em prosa / parciais / erradas | 48 / 4 / 2 | 48 / 4 / 3 | 50 / 4 / 2 |
-| Excertos com o gabarito / sem | 20 / 7 | 20 / 6 | 20 / 6 |
-| Abstenções reais | 4 | 4 | 3 |
-| Fidelidade média | 0,971 | 0,940 | 0,968 |
-| Tempo médio | 40,3 s | 33,9 s | 43,1 s |
+| | 18/11 | 19/11 | 20/11 (final) | 25/11 (reprodução) |
+| --- | --- | --- | --- | --- |
+| Úteis | 68 (80%) | 68 (80%) | 70 (82%) | 70 (82%) |
+| Corretas em prosa / parciais / erradas | 48 / 4 / 2 | 48 / 4 / 3 | 50 / 4 / 2 | 50 / 4 / 2 |
+| Excertos com o gabarito / sem | 20 / 7 | 20 / 6 | 20 / 6 | 20 / 6 |
+| Abstenções reais | 4 | 4 | 3 | 3 |
+| Fidelidade média | 0,971 | 0,940 | 0,968 | 0,968 |
+| Tempo médio | 40,3 s | 33,9 s | 43,1 s | 37,5 s |
 
 Na rodada de 14/11, antes do ajuste das rotas, 79 perguntas iam para a busca e 36 para o roteador; desde 18/11 são 103–106 e 9. Na rodada final todas as 103 respostas foram julgadas, sem falha de infraestrutura.
+
+## Reprodução de 25/11/2026
+
+Rodada completa após reiniciar todos os serviços e conferir os 30 arquivos versionados (`conferir_versao.sh`). As 112 respostas comuns com a rodada de 20/11 foram idênticas caractere a caractere e os 103 julgamentos comuns coincidiram: com a mesma versão, o resultado é reprodutível. Foi a primeira rodada sem perda de linhas por falha de infraestrutura: 115/115 respostas (9 pelo roteador) e 106/106 julgadas; no critério estrito do juiz, fidelidade média 0,956 (67 respostas não abstenção) e 59/106 (55,7%) corretas. A execução exigiu rodadas de 6 min e a parada do contêiner `chat_llm`, que disputava memória e provocava reinícios do modelo.
+
+## Verificações complementares (25/11/2026)
+
+- Sensibilidade da régua (rodada final): úteis 73 (0,5), 72 (0,6), 70 (0,75), 68 (0,9), 64 (1,0).
+- Origem das 85 respostas: 70 excertos selecionados pelo modelo (59 úteis), 9 prosa (5 úteis), 6 catálogo (6 úteis), 0 roteador. Só 6 perguntas do D115 coincidem com o catálogo; sem elas, 64/79 (81%) úteis.
+- Segundo avaliador automático (Claude), amostra estratificada de 30: concordância de 87% com o juiz e 90% com a régua. A conferência humana da mesma amostra (`CONFERENCIA_MANUAL_30_20261120.xlsx`) está pendente.
 
 ## Análises de efeito
 
