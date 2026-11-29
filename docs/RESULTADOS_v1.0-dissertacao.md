@@ -72,7 +72,7 @@ Na rodada de 14/11, antes do ajuste das rotas, 79 perguntas iam para a busca e 3
 
 ## Reprodução de 25/11/2026
 
-Rodada completa após reiniciar todos os serviços e conferir os 30 arquivos versionados (`conferir_versao.sh`). As 112 respostas comuns com a rodada de 20/11 foram idênticas caractere a caractere e os 103 julgamentos comuns coincidiram: com a mesma versão, o resultado é reprodutível. Foi a primeira rodada sem perda de linhas por falha de infraestrutura: 115/115 respostas (9 pelo roteador) e 106/106 julgadas; no critério estrito do juiz, fidelidade média 0,956 (67 respostas não abstenção) e 59/106 (55,7%) corretas. A execução exigiu rodadas de 6 min e a parada do contêiner `chat_llm`, que disputava memória e provocava reinícios do modelo.
+Rodada completa após reiniciar todos os serviços e conferir os 30 arquivos versionados (`conferir_versao.sh`). As 112 respostas comuns com a rodada de 20/11 foram idênticas caractere a caractere e os 103 julgamentos comuns coincidiram: com a mesma versão, o resultado é reprodutível. Foi a primeira rodada sem perda de linhas por falha de infraestrutura: 115/115 respostas (9 pelo roteador) e 106/106 julgadas; no critério estrito do juiz, fidelidade média 0,955 (67 respostas não abstenção) e 59/106 (55,7%) corretas. A execução exigiu rodadas de 6 min e a parada do contêiner `chat_llm`, que disputava memória e provocava reinícios do modelo.
 
 ## Verificações complementares (25/11/2026)
 
@@ -101,7 +101,7 @@ A leitura do prompt consome 90% do tempo de resposta: em 12 perguntas medidas em
 
 - Sem avaliação com usuários: o protótipo foi avaliado só de forma automática.
 - O juiz é o próprio modelo de linguagem; a exibição de excertos exigiu uma régua léxica complementar.
-- A amostra D115 tem 115 linhas para 93 perguntas distintas e inclui perguntas sobre o próprio arquivo, excluídas da comparação.
+- A amostra D115 tem 115 linhas, com 112 formulações distintas de pergunta e 93 trechos-gabarito distintos, e inclui perguntas sobre o próprio arquivo, excluídas da comparação.
 - Falhas de infraestrutura (reinício do modelo, execuções paralelas) exigiram tratamento manual em 18 e 19/11.
 - Tempo de 34–43 s por resposta em CPU comum; a variação entre rodadas não foi investigada.
 - O catálogo não tem aprovação institucional: as entradas são conferências técnicas contra os PDFs.
